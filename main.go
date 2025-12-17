@@ -72,8 +72,19 @@ func handleList() {
 		return licenses[i].Key < licenses[j].Key
 	})
 
+	// Calculate column widths
+	keyWidth, nameWidth := 0, 0
 	for _, lic := range licenses {
-		fmt.Printf("%s\t%s\t%s\n", lic.Key, lic.Name, lic.Type)
+		if len(lic.Key) > keyWidth {
+			keyWidth = len(lic.Key)
+		}
+		if len(lic.Name) > nameWidth {
+			nameWidth = len(lic.Name)
+		}
+	}
+
+	for _, lic := range licenses {
+		fmt.Printf("%-*s  %-*s  %s\n", keyWidth, lic.Key, nameWidth, lic.Name, lic.Type)
 	}
 }
 
@@ -95,11 +106,22 @@ func handleSearch() {
 		return licenses[i].Key < licenses[j].Key
 	})
 
+	// Calculate column widths
+	keyWidth, nameWidth := 0, 0
+	for _, lic := range licenses {
+		if len(lic.Key) > keyWidth {
+			keyWidth = len(lic.Key)
+		}
+		if len(lic.Name) > nameWidth {
+			nameWidth = len(lic.Name)
+		}
+	}
+
 	// Format for fzf display
 	var items []string
 	keyMap := make(map[string]string)
 	for _, lic := range licenses {
-		display := fmt.Sprintf("%s\t%s\t%s", lic.Key, lic.Name, lic.Type)
+		display := fmt.Sprintf("%-*s  %-*s  %s", keyWidth, lic.Key, nameWidth, lic.Name, lic.Type)
 		items = append(items, display)
 		keyMap[display] = lic.Key
 	}
