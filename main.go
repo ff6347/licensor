@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"sort"
 	"strings"
 )
 
@@ -66,8 +67,13 @@ func handleList() {
 		os.Exit(1)
 	}
 
+	// Sort by key for consistent output
+	sort.Slice(licenses, func(i, j int) bool {
+		return licenses[i].Key < licenses[j].Key
+	})
+
 	for _, lic := range licenses {
-		fmt.Printf("%s\t%s\n", lic.Key, lic.Name)
+		fmt.Printf("%s\t%s\t%s\n", lic.Key, lic.Name, lic.Type)
 	}
 }
 
@@ -84,11 +90,16 @@ func handleSearch() {
 		os.Exit(1)
 	}
 
+	// Sort by key for consistent display
+	sort.Slice(licenses, func(i, j int) bool {
+		return licenses[i].Key < licenses[j].Key
+	})
+
 	// Format for fzf display
 	var items []string
 	keyMap := make(map[string]string)
 	for _, lic := range licenses {
-		display := fmt.Sprintf("%s\t%s", lic.Key, lic.Name)
+		display := fmt.Sprintf("%s\t%s\t%s", lic.Key, lic.Name, lic.Type)
 		items = append(items, display)
 		keyMap[display] = lic.Key
 	}
