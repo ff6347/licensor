@@ -4,6 +4,11 @@ A minimal CLI for fetching open source license templates. Uses [choosealicense.c
 
 License types: permissive, copyleft, non-commercial, restrictive.
 
+## Prerequisites
+
+- [Go](https://go.dev/) 1.21+ (for installation)
+- [fzf](https://github.com/junegunn/fzf) (optional, for `licensor search`)
+
 ## Installation
 
 ```bash
