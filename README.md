@@ -1,6 +1,8 @@
 # licensor
 
-A minimal CLI for fetching open source license templates. Uses [choosealicense.com](https://choosealicense.com/) as its data source, providing 47 licenses with metadata about permissions, conditions, and whether they're permissive or copyleft.
+A minimal CLI for fetching open source license templates. Uses [choosealicense.com](https://choosealicense.com/) and [creativecommons.org](https://creativecommons.org/) as data sources, providing 50+ licenses including Creative Commons variants.
+
+License types: permissive, copyleft, non-commercial, restrictive.
 
 ## Installation
 
@@ -19,10 +21,11 @@ go build -o licensor
 ## Usage
 
 ```bash
-licensor list              # List all licenses with type (permissive/copyleft)
+licensor list              # List all licenses with type
 licensor search            # Interactive fuzzy search (requires fzf)
 licensor get mit           # Output license text to stdout
 licensor get apache-2.0 > LICENSE
+licensor get cc-by-nc-sa-4.0 > LICENSE  # Creative Commons
 ```
 
 ## Development
