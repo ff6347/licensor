@@ -51,6 +51,7 @@ func TestGetLicenseListIncludesCC(t *testing.T) {
 		t.Fatalf("getLicenseList() error = %v", err)
 	}
 
+	// CC licenses from choosealicense.com
 	ccLicenses := []string{"cc-by-4.0", "cc-by-sa-4.0", "cc0-1.0"}
 	for _, ccKey := range ccLicenses {
 		found := false
@@ -62,6 +63,41 @@ func TestGetLicenseListIncludesCC(t *testing.T) {
 		}
 		if !found {
 			t.Errorf("getLicenseList() missing Creative Commons license: %s", ccKey)
+		}
+	}
+}
+
+func TestGetLicenseListIncludesAdditionalCC(t *testing.T) {
+	licenses, err := getLicenseList()
+	if err != nil {
+		t.Fatalf("getLicenseList() error = %v", err)
+	}
+
+	// CC licenses fetched from creativecommons.org
+	additionalCC := []struct {
+		key   string
+		ltype string
+	}{
+		{"cc-by-nd-4.0", "restrictive"},
+		{"cc-by-nc-4.0", "non-commercial"},
+		{"cc-by-nc-sa-4.0", "non-commercial"},
+		{"cc-by-nc-nd-4.0", "non-commercial"},
+	}
+
+	for _, cc := range additionalCC {
+		var found *LicenseSummary
+		for i := range licenses {
+			if licenses[i].Key == cc.key {
+				found = &licenses[i]
+				break
+			}
+		}
+		if found == nil {
+			t.Errorf("getLicenseList() missing CC license: %s", cc.key)
+			continue
+		}
+		if found.Type != cc.ltype {
+			t.Errorf("getLicenseList() %s type = %q, want %q", cc.key, found.Type, cc.ltype)
 		}
 	}
 }

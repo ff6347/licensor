@@ -181,6 +181,16 @@ func getLicenseList() ([]LicenseSummary, error) {
 		})
 	}
 
+	// Add CC licenses not in choosealicense.com
+	for key, meta := range ccLicenseMetadata {
+		licenses = append(licenses, LicenseSummary{
+			Key:    key,
+			Name:   meta.Name,
+			SpdxID: meta.SpdxID,
+			Type:   meta.Type,
+		})
+	}
+
 	return licenses, nil
 }
 
