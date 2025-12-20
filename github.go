@@ -195,6 +195,11 @@ func getLicenseList() ([]LicenseSummary, error) {
 }
 
 func getLicense(key string) (*License, error) {
+	// Route CC licenses not in choosealicense.com to CC fetcher
+	if _, ok := ccLicenseMetadata[key]; ok {
+		return getCCLicense(key)
+	}
+
 	endpoint := fmt.Sprintf("/repos/github/choosealicense.com/contents/_licenses/%s.txt", key)
 	data, err := fetchFromGitHub(endpoint)
 	if err != nil {

@@ -186,6 +186,26 @@ func TestGetLicenseNotFound(t *testing.T) {
 	}
 }
 
+func TestGetLicenseCC(t *testing.T) {
+	// Test that getLicense routes CC license keys correctly
+	license, err := getLicense("cc-by-nc-sa-4.0")
+	if err != nil {
+		t.Fatalf("getLicense(cc-by-nc-sa-4.0) error = %v", err)
+	}
+
+	if license.Key != "cc-by-nc-sa-4.0" {
+		t.Errorf("license.Key = %q, want %q", license.Key, "cc-by-nc-sa-4.0")
+	}
+
+	if license.Type != "non-commercial" {
+		t.Errorf("license.Type = %q, want %q", license.Type, "non-commercial")
+	}
+
+	if !strings.Contains(license.Body, "NonCommercial") {
+		t.Error("license.Body should contain 'NonCommercial'")
+	}
+}
+
 func TestGetCCLicense(t *testing.T) {
 	license, err := getCCLicense("cc-by-nc-sa-4.0")
 	if err != nil {
