@@ -150,6 +150,44 @@ func TestGetLicenseNotFound(t *testing.T) {
 	}
 }
 
+func TestGetCCLicense(t *testing.T) {
+	license, err := getCCLicense("cc-by-nc-sa-4.0")
+	if err != nil {
+		t.Fatalf("getCCLicense(cc-by-nc-sa-4.0) error = %v", err)
+	}
+
+	if license.Key != "cc-by-nc-sa-4.0" {
+		t.Errorf("license.Key = %q, want %q", license.Key, "cc-by-nc-sa-4.0")
+	}
+
+	if license.Name != "Creative Commons Attribution Non Commercial Share Alike 4.0 International" {
+		t.Errorf("license.Name = %q, want correct CC name", license.Name)
+	}
+
+	if license.SpdxID != "CC-BY-NC-SA-4.0" {
+		t.Errorf("license.SpdxID = %q, want %q", license.SpdxID, "CC-BY-NC-SA-4.0")
+	}
+
+	if license.Type != "non-commercial" {
+		t.Errorf("license.Type = %q, want %q", license.Type, "non-commercial")
+	}
+
+	if !strings.Contains(license.Body, "NonCommercial") {
+		t.Error("license.Body should contain 'NonCommercial'")
+	}
+
+	if !strings.Contains(license.Body, "Creative Commons") {
+		t.Error("license.Body should contain 'Creative Commons'")
+	}
+}
+
+func TestGetCCLicenseNotFound(t *testing.T) {
+	_, err := getCCLicense("cc-invalid-license")
+	if err == nil {
+		t.Error("getCCLicense(invalid) should return error")
+	}
+}
+
 func TestCCLicenseMetadata(t *testing.T) {
 	// Test that CC license metadata is defined correctly
 	expectedLicenses := []struct {

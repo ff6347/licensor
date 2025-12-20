@@ -3,6 +3,13 @@
 
 package main
 
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"strings"
+)
+
 // ccLicenseMeta holds metadata for a Creative Commons license
 type ccLicenseMeta struct {
 	Name   string
@@ -32,4 +39,47 @@ var ccLicenseMetadata = map[string]ccLicenseMeta{
 		SpdxID: "CC-BY-NC-ND-4.0",
 		Type:   "non-commercial",
 	},
+}
+
+// getCCLicense fetches a Creative Commons license from creativecommons.org
+func getCCLicense(key string) (*License, error) {
+	meta, ok := ccLicenseMetadata[key]
+	if !ok {
+		return nil, fmt.Errorf("unknown CC license: %s", key)
+	}
+
+	// Convert key to URL path: cc-by-nc-sa-4.0 -> by-nc-sa
+	urlPath := strings.TrimPrefix(key, "cc-")
+	urlPath = strings.TrimSuffix(urlPath, "-4.0")
+
+	url := fmt.Sprintf("https://creativecommons.org/licenses/%s/4.0/legalcode.txt", urlPath)
+
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create request: %w", err)
+	}
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("failed to fetch CC license: %w", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != 200 {
+		return nil, fmt.Errorf("CC license fetch returned status %d", resp.StatusCode)
+	}
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read CC license body: %w", err)
+	}
+
+	return &License{
+		Key:    key,
+		Name:   meta.Name,
+		SpdxID: meta.SpdxID,
+		Body:   strings.TrimSpace(string(body)),
+		Type:   meta.Type,
+	}, nil
 }
