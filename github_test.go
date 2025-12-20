@@ -149,3 +149,35 @@ func TestGetLicenseNotFound(t *testing.T) {
 		t.Error("getLicense(nonexistent) should return error")
 	}
 }
+
+func TestCCLicenseMetadata(t *testing.T) {
+	// Test that CC license metadata is defined correctly
+	expectedLicenses := []struct {
+		key    string
+		name   string
+		spdxID string
+		ltype  string
+	}{
+		{"cc-by-nd-4.0", "Creative Commons Attribution No Derivatives 4.0 International", "CC-BY-ND-4.0", "restrictive"},
+		{"cc-by-nc-4.0", "Creative Commons Attribution Non Commercial 4.0 International", "CC-BY-NC-4.0", "non-commercial"},
+		{"cc-by-nc-sa-4.0", "Creative Commons Attribution Non Commercial Share Alike 4.0 International", "CC-BY-NC-SA-4.0", "non-commercial"},
+		{"cc-by-nc-nd-4.0", "Creative Commons Attribution Non Commercial No Derivatives 4.0 International", "CC-BY-NC-ND-4.0", "non-commercial"},
+	}
+
+	for _, exp := range expectedLicenses {
+		meta, ok := ccLicenseMetadata[exp.key]
+		if !ok {
+			t.Errorf("ccLicenseMetadata missing key %q", exp.key)
+			continue
+		}
+		if meta.Name != exp.name {
+			t.Errorf("ccLicenseMetadata[%q].Name = %q, want %q", exp.key, meta.Name, exp.name)
+		}
+		if meta.SpdxID != exp.spdxID {
+			t.Errorf("ccLicenseMetadata[%q].SpdxID = %q, want %q", exp.key, meta.SpdxID, exp.spdxID)
+		}
+		if meta.Type != exp.ltype {
+			t.Errorf("ccLicenseMetadata[%q].Type = %q, want %q", exp.key, meta.Type, exp.ltype)
+		}
+	}
+}
