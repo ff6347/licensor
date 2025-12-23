@@ -43,7 +43,6 @@ jobs:
         id: semrel
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          hooks: goreleaser
 
       - uses: goreleaser/goreleaser-action@v6
         if: steps.semrel.outputs.version != ''
