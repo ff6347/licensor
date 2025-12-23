@@ -17,11 +17,13 @@ builds:
       - -s -w
 
 archives:
-  - format: tar.gz
+  - formats:
+      - tar.gz
     name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
     format_overrides:
       - goos: windows
-        format: zip
+        formats:
+          - zip
 
 checksum:
   name_template: "checksums.txt"
@@ -43,8 +45,10 @@ release:
   draft: true
   replace_existing_artifacts: true
 
-brews:
+homebrew_casks:
   - name: licensor
+    binaries:
+      - licensor
     repository:
       owner: ff6347
       name: homebrew-tap
@@ -52,4 +56,3 @@ brews:
     directory: .
     homepage: "https://github.com/ff6347/licensor"
     description: "CLI for fetching open source license templates"
-    license: "CC-BY-4.0"
