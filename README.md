@@ -12,11 +12,19 @@ License types: permissive, copyleft, non-commercial, restrictive.
 
 ## Installation
 
+### Homebrew
+
+```bash
+brew install ff6347/tap/licensor
+```
+
+### Go
+
 ```bash
 go install github.com/ff6347/licensor@latest
 ```
 
-Or build from source:
+### Build from source
 
 ```bash
 git clone https://github.com/ff6347/licensor.git
