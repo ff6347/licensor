@@ -1,5 +1,5 @@
-// ABOUTME: Tests for CLI command functionality
-// ABOUTME: Verifies helper functions and command behavior
+// ABOUTME: Unit tests for CLI command functionality
+// ABOUTME: Tests helper functions without external dependencies
 
 package main
 
@@ -11,6 +11,11 @@ import (
 func TestHasFzf(t *testing.T) {
 	result := hasFzf()
 	t.Logf("fzf available: %v", result)
+}
+
+func TestHasGhCli(t *testing.T) {
+	result := hasGhCli()
+	t.Logf("gh CLI available: %v", result)
 }
 
 func TestFileExists(t *testing.T) {
@@ -38,16 +43,4 @@ func TestPrintUsage(t *testing.T) {
 	}()
 
 	printUsage()
-}
-
-func TestGetCachedLicenseList(t *testing.T) {
-	// Should return licenses either from cache or API
-	licenses, err := getCachedLicenseList()
-	if err != nil {
-		t.Fatalf("getCachedLicenseList() error = %v", err)
-	}
-
-	if len(licenses) == 0 {
-		t.Error("getCachedLicenseList() returned empty list")
-	}
 }
