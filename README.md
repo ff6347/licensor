@@ -7,6 +7,7 @@ License types: permissive, copyleft, non-commercial, restrictive.
 ## Prerequisites
 
 - [Go](https://go.dev/) 1.21+ (for installation)
+- [gh](https://cli.github.com/) (optional, for authenticated GitHub API requests)
 - [fzf](https://github.com/junegunn/fzf) (optional, for `licensor search`)
 
 ## Installation
